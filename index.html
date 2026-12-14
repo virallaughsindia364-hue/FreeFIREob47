@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Old Free Fire डाउनलोड लिंक</title>
+<style>
+  @property --a{syntax:"<angle>";initial-value:0deg;inherits:false}
+  body{margin:0;min-height:100vh;font-family:system-ui,sans-serif;color:#f3f5fb;display:flex;justify-content:center;padding:28px 16px;box-sizing:border-box;background:#05050c}
+  #bg{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
+  @keyframes spin{to{--a:360deg}}
+  main{width:100%;max-width:460px}
+  h1{font-size:34px;margin:0 0 8px;color:#fff;text-shadow:0 0 10px #00c6ff,0 0 24px #7928ca}
+  .sub{color:#e6ebff;margin:0 0 16px}
+  .step{position:relative;background:rgba(8,8,20,.88);border-radius:16px;padding:18px;margin-bottom:16px}
+  .step::before{content:"";position:absolute;inset:0;border-radius:16px;padding:2px;pointer-events:none;
+    background:conic-gradient(from var(--a),#ff0050,#ffb020,#00ff95,#00c6ff,#7928ca,#ff0050);
+    animation:spin 3s linear infinite;
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+    -webkit-mask-composite:xor;
+    mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+  .step.locked{opacity:.65}
+  h2{font-size:20px;margin:0 0 6px}
+  p{margin:0 0 14px;color:#c4ccdf}
+  button,a.btn{display:block;width:100%;text-align:center;text-decoration:none;font-size:19px;font-weight:700;
+    background:#ffb020;color:#0a0a14;border:0;border-radius:10px;padding:13px;cursor:pointer;box-sizing:border-box}
+  #voiceBtn{background:#00c6ff;margin-bottom:18px}
+  .status{min-height:1.5em;margin:12px 0 0;color:#c4ccdf}
+  .status.ok{color:#3ddc84}
+  .status.bad{color:#ff5470;font-weight:700}
+  [hidden]{display:none!important}
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas>
+<main>
+  <h1>Old Free Fire डाउनलोड लिंक</h1>
+  <p class="sub">लिंक पाने के लिए पहले चैनल सब्सक्राइब करें।</p>
+  <button id="voiceBtn">🔊 सुनें: क्या करना है</button>
+
+  <section class="step" id="s1">
+    <h2>1. चैनल सब्सक्राइब करें</h2>
+    <p>बटन दबाएँ, चैनल पर Subscribe करें और वापस आएँ।</p>
+    <button id="subBtn">YouTube पर सब्सक्राइब करें</button>
+    <p class="status" id="status" aria-live="polite"></p>
+    <button id="contBtn" hidden>आगे बढ़ें</button>
+  </section>
+
+  <section class="step locked" id="s2">
+    <h2>2. डाउनलोड लिंक</h2>
+    <div id="locked"><p>पहला स्टेप पूरा होने पर लिंक खुलेगा।</p></div>
+    <div id="unlocked" hidden>
+      <p>ये फ़ाइल बाहरी लिंक से है।</p>
+      <a class="btn" id="dlLink" target="_blank" rel="noopener noreferrer">Old Free Fire डाउनलोड करें</a>
+    </div>
+  </section>
+</main>
+
+<script>
+// ===== यहाँ अपने लिंक बदलें =====
+var HANDLE = "@soloking-q3l";
+var DOWNLOAD_URL = "https://downloads.nostalgicff.in/releases/ff157/Free-Fire-FF157-ARM32-R34.apk?build=R35";
+var MIN_SECONDS = 8;   // इससे जल्दी लौटा तो वेरिफिकेशन फेल
+// =================================
+
+var CHANNEL_WEB = "https://www.youtube.com/" + HANDLE;
+var $ = function(id){ return document.getElementById(id); };
+var opened = false, finished = false, timer = null, leftAt = 0;
+var ac;
+$("dlLink").href = DOWNLOAD_URL;
+
+// ===== बैकग्राउंड की जलती-बुझती बत्तियाँ =====
+var cv = $("bg"), cx = cv.getContext("2d"), dots = [];
+var cols = ["#ff0050","#ffb020","#00ff95","#00c6ff","#7928ca","#ffffff"];
+function size(){ cv.width = innerWidth; cv.height = innerHeight; }
+size();
+window.addEventListener("resize", size);
+for (var i = 0; i < 25; i++) {
+  dots.push({x:Math.random()*innerWidth, y:Math.random()*innerHeight,
+    r:2+Math.random()*3, c:cols[Math.floor(Math.random()*cols.length)],
+    p:Math.random()*6.28, s:0.02+Math.random()*0.04, vy:0.1+Math.random()*0.3});
+}
+function drawDots(){
+  cx.clearRect(0,0,cv.width,cv.height);
+  dots.forEach(function(d){
+    d.p += d.s; d.y -= d.vy;
+    if (d.y < -10) { d.y = cv.height + 10; d.x = Math.random()*cv.width; }
+    cx.globalAlpha = (Math.sin(d.p)+1)/2;
+    cx.fillStyle = d.c;
+    cx.beginPath(); cx.arc(d.x, d.y, d.r, 0, 6.283); cx.fill();
+  });
+  requestAnimationFrame(drawDots);
+}
+drawDots();
+
+// ===== आवाज़ =====
+function say(t){
+  if (!window.speechSynthesis) return;
+  speechSynthesis.cancel();
+  var u = new SpeechSynthesisUtterance(t);
+  u.lang = "hi-IN"; u.rate = 0.9;
+  speechSynthesis.speak(u);
+}
+$("voiceBtn").onclick = function(){
+  if (!window.speechSynthesis) { alert("इस ब्राउज़र में आवाज़ नहीं चलती।"); return; }
+  if (speechSynthesis.speaking) { speechSynthesis.cancel(); return; }
+  if (!finished) {
+    say("नमस्ते। सबसे पहले नीचे वाला सब्सक्राइब बटन दबाइए। यूट्यूब खुलेगा। वहाँ चैनल सब्सक्राइब कीजिए, फिर वापस इस पेज पर आइए। ध्यान रहे, अगर आपने सब्सक्राइब नहीं किया, तो आपका वेरिफिकेशन फेल हो जाएगा, और डाउनलोड लिंक नहीं खुलेगा।");
+  } else if ($("unlocked").hidden) {
+    say("बहुत बढ़िया। अब आगे बढ़ें वाला बटन दबाइए।");
+  } else {
+    say("अब नीचे वाला डाउनलोड बटन दबाइए। फ़ाइल डाउनलोड होना शुरू हो जाएगी।");
+  }
+};
+
+function playWin(){
+  if(!ac) return;
+  [523,659,784,1047].forEach(function(f,i){
+    var o = ac.createOscillator(), g = ac.createGain();
+    o.type = "triangle"; o.frequency.value = f;
+    o.connect(g); g.connect(ac.destination);
+    var t = ac.currentTime + i*0.15;
+    g.gain.setValueAtTime(0.3, t);
+    g.gain.exponentialRampToValueAtTime(0.001, t+0.4);
+    o.start(t); o.stop(t+0.4);
+  });
+}
+
+function openYouTubeApp(){
+  var ua = navigator.userAgent;
+  if (/Android/i.test(ua)) {
+    window.location.href = "intent://www.youtube.com/" + HANDLE + "#Intent;package=com.google.android.youtube;scheme=https;S.browser_fallback_url=" + encodeURIComponent(CHANNEL_WEB) + ";end";
+  } else if (/iPhone|iPad/i.test(ua)) {
+    window.location.href = "youtube://www.youtube.com/" + HANDLE;
+    setTimeout(function(){ window.location.href = CHANNEL_WEB; }, 1500);
+  } else {
+    window.open(CHANNEL_WEB, "_blank", "noopener");
+  }
+}
+
+$("subBtn").onclick = function(){
+  if (window.speechSynthesis) speechSynthesis.cancel();
+  ac = new (window.AudioContext || window.webkitAudioContext)();
+  opened = true;
+  leftAt = Date.now();
+  $("status").className = "status";
+  $("status").textContent = "चैनल खुल गया। सब्सक्राइब करके वापस आइए।";
+  openYouTubeApp();
+};
+
+function onReturn(){
+  if(!opened || finished || timer) return;
+  var away = (Date.now() - leftAt) / 1000;
+  $("status").className = "status";
+  $("status").textContent = "चेक हो रहा है…";
+  timer = setTimeout(function(){
+    timer = null;
+    opened = false;
+    if (away < MIN_SECONDS) {
+      $("status").className = "status bad";
+      $("status").textContent = "✗ वेरिफिकेशन फेल। आपने सब्सक्राइब नहीं किया। फिर से कोशिश करें।";
+      say("वेरिफिकेशन फेल हो गया। आपने चैनल सब्सक्राइब नहीं किया। कृपया फिर से सब्सक्राइब बटन दबाइए, चैनल पर सब्सक्राइब कीजिए और वापस आइए।");
+      return;
+    }
+    finished = true;
+    $("s1").classList.add("done");
+    $("status").className = "status ok";
+    $("status").textContent = "✓ वेरिफिकेशन सफल! अब आगे बढ़ें।";
+    $("subBtn").hidden = true;
+    $("contBtn").hidden = false;
+    playWin();
+    say("वेरिफिकेशन सफल रहा। अब आगे बढ़ें बटन दबाइए।");
+  }, 1800);
+}
+document.addEventListener("visibilitychange", function(){
+  if(document.visibilityState === "visible") onReturn();
+});
+window.addEventListener("focus", onReturn);
+
+$("contBtn").onclick = function(){
+  $("locked").hidden = true;
+  $("unlocked").hidden = false;
+  $("s2").classList.remove("locked");
+};
+</script>
+</body>
+</html>
